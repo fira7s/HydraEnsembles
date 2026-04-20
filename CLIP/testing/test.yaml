@@ -1,0 +1,29 @@
+dataset: 
+  name: [imagenet-1k, cifar100, cifar10, food101, sun397, oxford_pet, dtd, eurosat, caltech101]
+  root: [data/in1k_torch_uncertainty, data/cifar100_torch_uncertainty, data/cifar10, data/food101, "", data, data, data, data]
+  batch_size: 32
+  num_workers: 4
+out_path: testing
+methods:
+  clip_vit_b_32_in1k_baseline:
+    - laion2b_s34b_b79k
+  bayes_vlm_vit_b_32:
+    - bayes_vlm_clip_vit_b_32_laion2b_s34b_b79k
+  clip_vit_b_32_in1k_gradient_24_heads:
+    - checkpoints/in1k_pruned/laion2b_s34b_b79k/CLIP_Heads24_strategy_gradient_seed0.ckpt
+  clip_vit_b_32_in1k_vision_text_pruned_zero_shot_hydra_ensemble_24_heads:
+    - checkpoints/in1k_pruned/laion2b_s34b_b79k/text_pruned/CLIP_Heads24_circuit_metric_accuracy_strategy_predefined.ckpt
+    - checkpoints/in1k_pruned/laion2b_s34b_b79k/text_pruned/CLIP_Heads24_circuit_metric_auroc_strategy_predefined.ckpt
+    - checkpoints/in1k_pruned/laion2b_s34b_b79k/text_pruned/CLIP_Heads24_circuit_metric_avg_auroc_accuracy_strategy_predefined.ckpt
+  clip_vit_b_32_in1k_cifar100_zero_shot_hydra_ensemble:
+    - checkpoints/in1k_cifar100_pruned/laion2b_s34b_b79k/CLIP_Heads24_circuit_metric_accuracy_strategy_predefined.ckpt
+    - checkpoints/in1k_cifar100_pruned/laion2b_s34b_b79k/CLIP_Heads24_circuit_metric_auroc_strategy_predefined.ckpt
+    - checkpoints/in1k_cifar100_pruned/laion2b_s34b_b79k/CLIP_Heads24_circuit_metric_avg_auroc_accuracy_strategy_predefined.ckpt
+  clip_vit_b_32_in1k_cifar100_trained_hydra_ensemble_image_locked_60M_samples:
+    - checkpoints/in1k_cifar100_pruned/laion2b_s34b_b79k/trained/CLIP_Heads24_circuit_metric_auroc_strategy_predefined_60M_samples.pt
+    - checkpoints/in1k_cifar100_pruned/laion2b_s34b_b79k/trained/CLIP_Heads24_circuit_metric_accuracy_strategy_predefined_60M_samples.pt
+    - checkpoints/in1k_cifar100_pruned/laion2b_s34b_b79k/trained/CLIP_Heads24_circuit_metric_avg_auroc_accuracy_strategy_predefined_60M_samples.pt
+  clip_vit_b_32_in1k_vision_text_pruned_zero_shot_hydra_ensemble_30_heads:
+    - checkpoints/in1k_pruned/laion2b_s34b_b79k/text_pruned/CLIP_Heads30_circuit_metric_accuracy_strategy_predefined.ckpt
+    - checkpoints/in1k_pruned/laion2b_s34b_b79k/text_pruned/CLIP_Heads30_circuit_metric_auroc_strategy_predefined.ckpt
+    - checkpoints/in1k_pruned/laion2b_s34b_b79k/text_pruned/CLIP_Heads30_circuit_metric_avg_auroc_accuracy_strategy_predefined.ckpt

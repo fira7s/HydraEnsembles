@@ -1,0 +1,4 @@
+git+https://github.com/ENSTA-U2IS-AI/torch-uncertainty.git@OodEval
+prettytable
+fsspec<2024.6.0
+datasets>=3.0.0
